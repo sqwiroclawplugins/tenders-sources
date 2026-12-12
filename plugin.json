@@ -1,40 +1,31 @@
 {
+  "$schema": "../manifest.schema.json",
   "name": "tenders-sources",
   "version": "0.1.0",
   "description": "Tenders desk, read-only: the tender sources of the countries the owner opened, and the tender opportunities recorded, newest first.",
   "repo": "github.com/sqwiroclawplugins/tenders-sources",
   "entry": "dist/index.mjs",
-  "build": {
-    "tool": "copy",
-    "entry": "src/index.mjs"
-  },
-  "platforms": [
-    "mac"
-  ],
+  "build": { "tool": "copy", "entry": "src/index.mjs" },
+  "platforms": ["mac"],
   "tools": [
     {
-      "name": "greet",
-      "description": "Say hello to someone by name.",
+      "name": "sources",
+      "description": "The tender sources of the countries the owner opened (read their pages with the browser tool).",
+      "args": { "type": "object", "properties": {}, "additionalProperties": false },
+      "readOnly": true,
+      "action": "plugin.tenders-sources.sources"
+    },
+    {
+      "name": "list",
+      "description": "The tender opportunities recorded, newest first (at most 50), one line each.",
       "args": {
         "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "Who to greet"
-          }
-        },
-        "required": [
-          "name"
-        ],
+        "properties": { "stage": { "type": "string", "description": "Optional: only this stage: found, judged, preparing, submitted, won or lost" } },
         "additionalProperties": false
       },
       "readOnly": true,
-      "action": "plugin.tenders-sources.greet"
+      "action": "plugin.tenders-sources.list"
     }
   ],
-  "permissions": {
-    "hosts": [],
-    "folders": [],
-    "store": []
-  }
+  "permissions": { "hosts": [], "folders": [], "store": ["office:read"] }
 }

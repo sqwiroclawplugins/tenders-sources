@@ -1,12 +1,12 @@
 {
   "$schema": "../manifest.schema.json",
   "name": "tenders-sources",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tenders desk, read-only: the tender sources of the countries the owner opened, and the tender opportunities recorded, newest first.",
   "repo": "github.com/sqwiroclawplugins/tenders-sources",
   "entry": "dist/index.mjs",
   "build": { "tool": "copy", "entry": "src/index.mjs" },
-  "platforms": ["mac"],
+  "platforms": ["mac", "cell"],
   "tools": [
     {
       "name": "sources",

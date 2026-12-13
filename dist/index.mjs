@@ -6,7 +6,7 @@
 import { createInterface } from 'node:readline'
 
 const NAME = 'tenders-sources'
-const VERSION = '0.1.0'
+const VERSION = '0.2.0'
 const STORE_TIMEOUT_MS = 20_000
 const LIST_MAX = 50
 const STAGES = ['found', 'judged', 'preparing', 'submitted', 'won', 'lost']

@@ -39,8 +39,8 @@ o3 · found · Water pumps for district clinics · County Health Dept · 2030-01
 
 ## Supported platforms
 
-mac (its tests ran on a Mac). Plugins in a business's cell are a later version, once this has run there.
+mac and cell. Its own tests (`node --test tests/`) run on a Mac. `cell` is listed from 0.2.0 so that a business's cell, whose host runs plugin containers, can install it; its first run there is being checked right after this release, and 0.2.1 follows if that run finds a problem. This plugin has no code that depends on either platform: it asks SqwiroClaw for what it shows.
 
-## Version 0.1.0, not yet released
+## Version 0.2.0
 
-The `office:read` scope is being added to SqwiroClaw (card AIA-217, shapes settled). Until it is in SqwiroClaw, this plugin cannot be installed or released.
+0.2.0 changes nothing in how the plugin works; it only adds `cell` to the platforms. 0.1.0 listed `mac` only.
